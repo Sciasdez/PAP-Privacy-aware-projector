@@ -37,9 +37,8 @@ import torch
 from torch.utils.data import DataLoader
 
 from slt_config import VENDOR; sys.path.insert(0, VENDOR)  # bundled whisper_anon, stage_sam_control
-from slt_config import SLAM_LLM_ROOT  # noqa: E402  (env SLT_SLAM_LLM)
-sys.path.insert(0, f"{SLAM_LLM_ROOT}/src")
-sys.path.insert(0, f"{SLAM_LLM_ROOT}/examples/sam_privacy")
+from slt_config import VENDOR  # noqa: E402
+sys.path.insert(0, VENDOR)  # bundled slam_llm, stage_sam_control, sam_privacy_core
 sys.path.insert(0, str(Path(__file__).parent))
 
 from fit_leace_projector_slt import fit_leace

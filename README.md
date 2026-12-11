@@ -71,17 +71,15 @@ Both additionally need:
   RAVDESS + SAVEE + TESS for the affective setting;
 - **model checkpoints** from HuggingFace: `openai/whisper-large-v3-turbo`,
   EuroLLM-1.7B-Instruct, and the `SpeechTek/MEUSLI_projector_v2` projector;
-- **SLAM-LLM**, whose `slam_llm` package the decoding controller imports. The
-  scripts import it from `$SLT_SLAM_LLM/src`, which takes precedence over any
-  pip-installed copy. The published runs used the authors' copy of SLAM-LLM,
-  based on [X-LANCE/SLAM-LLM](https://github.com/X-LANCE/SLAM-LLM) with local
-  changes in `src/slam_llm`. (`requirements_frozen.txt` also lists an upstream
-  wheel at commit `a68e78f`, but that copy is not the one the scripts load.)
+- nothing else for SLAM-LLM: the `slam_llm` package the published runs used is
+  bundled under `vendor/` (based on
+  [X-LANCE/SLAM-LLM](https://github.com/X-LANCE/SLAM-LLM), MIT; see
+  `vendor/README.md`). The scripts load this copy, not the upstream wheel
+  listed in `requirements_frozen.txt`.
 
 Point the config at your copies and run the Tier-2 scripts directly:
 
 ```bash
-export SLT_SLAM_LLM=/path/to/SLAM-LLM
 export SLT_EUROLLM=/path/to/eurollm-1.7b-instruct
 export SLT_MEUSLI_CKPT=/path/to/MEUSLI_projector_v2/model.pt
 python3 scripts/eval_wer_xd_lora_slt.py --xd_ckpt ... --xd_lora ...   # CV WER
@@ -104,7 +102,7 @@ data/
 checkpoints/   the PAP and Family C projectors + their decoder LoRAs
 results/       reference outputs: every number in the paper comes from these
   seed_spread/ 5-seed probe runs backing the variance claim
-vendor/        in-house modules the GPU scripts import (whisper_anon, stage_sam_control);
+vendor/        modules the GPU scripts import (slam_llm, whisper_anon, stage_sam_control);
                scripts add it to sys.path via slt_config.VENDOR
 ```
 

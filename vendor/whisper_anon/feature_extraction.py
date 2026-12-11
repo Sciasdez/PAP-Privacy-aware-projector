@@ -21,11 +21,11 @@ import torch
 # ---------------------------------------------------------------------------
 # Make SLAMStageExtractor importable without installing the full SLAM-LLM pkg
 # ---------------------------------------------------------------------------
-_SLAM_ROOT = Path(__file__).resolve().parents[2] / "SLAM-LLM"
-_SLAM_SRC  = _SLAM_ROOT / "src"
-_SLAM_SAM  = _SLAM_ROOT / "examples" / "sam_privacy"
+# In this release, slam_llm and slam_stage_extractor are bundled one level up
+# (vendor/); see vendor/README.md.
+_VENDOR = Path(__file__).resolve().parents[1]
 
-for _p in [str(_SLAM_SRC), str(_SLAM_SAM)]:
+for _p in [str(_VENDOR)]:
     if _p not in sys.path:
         sys.path.insert(0, _p)
 

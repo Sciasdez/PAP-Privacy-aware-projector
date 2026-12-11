@@ -50,9 +50,8 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from slt_config import VENDOR; sys.path.insert(0, VENDOR)  # bundled whisper_anon, stage_sam_control
-from slt_config import SLAM_LLM_ROOT  # noqa: E402  (env SLT_SLAM_LLM)
-sys.path.insert(0, f"{SLAM_LLM_ROOT}/src")
-sys.path.insert(0, f"{SLAM_LLM_ROOT}/examples/sam_privacy")
+from slt_config import VENDOR  # noqa: E402
+sys.path.insert(0, VENDOR)  # bundled slam_llm, stage_sam_control, sam_privacy_core
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import LabelEncoder, StandardScaler

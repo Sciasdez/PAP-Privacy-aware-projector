@@ -6,7 +6,7 @@ Every path the scripts need is resolved here, in this order:
 
 So a fresh clone needs no edits for the CPU/probe tier -- the bundled data under
 `data/` is found automatically. The GPU/WER tier additionally needs external
-corpora and models, which have no repo-relative default; point the SLT_SLAM_LLM /
+corpora and models, which have no repo-relative default; point the
 SLT_EUROLLM / SLT_MEUSLI_CKPT variables at your own copies (see README).
 """
 from __future__ import annotations
@@ -46,8 +46,9 @@ SAVEE_MAP_PATH = str(RESULTS / "savee_transcripts.json")
 # ── external dependencies (tier 2: WER decoding) ─────────────────────────────
 # No repo-relative default: these are large third-party artefacts the user must
 # obtain themselves. Values below are the paths used for the published runs.
-SLAM_LLM_ROOT = os.environ.get("SLT_SLAM_LLM", "/workspace/ssepanta/SLAM-LLM")
-LLM_PATH = os.environ.get("SLT_EUROLLM", f"{SLAM_LLM_ROOT}/models/eurollm-1.7b-instruct")
+# slam_llm itself is bundled under vendor/ (see vendor/README.md), so no
+# SLAM-LLM checkout is needed. The EuroLLM weights are not bundled.
+LLM_PATH = os.environ.get("SLT_EUROLLM", "/workspace/SLAM-LLM/models/eurollm-1.7b-instruct")
 MEUSLI_CKPT = os.environ.get(
     "SLT_MEUSLI_CKPT",
     "/workspace/.cache/huggingface/hub/models--SpeechTek--MEUSLI_projector_v2/"
