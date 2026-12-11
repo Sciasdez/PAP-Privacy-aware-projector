@@ -1,10 +1,12 @@
 #!/bin/bash
-# Tier 1 reproduction: every privacy/leakage number in the paper, CPU-only,
-# using nothing but what ships in this repository.
+# Tier 1 reproduction: the Family C and PAP privacy/leakage numbers, CPU-only.
+# Needs this repository plus the pre-extracted representations in data/z_cache/
+# (download: README, "Large files").
 #
-# Covers: Table III (privacy columns), Table IV (both halves), Table V
-# (privacy columns), Figure 2a source data. It does NOT cover the WER columns --
-# those need the audio corpora and the EuroLLM/Whisper checkpoints (README, "Tier 2").
+# Covers: the clean, Family C and PAP rows of Table III and Table V (privacy
+# columns), Table IV (both halves), Figure 2a source data. It does NOT cover the
+# SAM rows (GPU PGD) or the WER columns -- those need the audio corpora and the
+# EuroLLM/Whisper checkpoints (README, "Tier 2").
 #
 #   bash scripts/reproduce_tier1.sh [OUTDIR]
 #

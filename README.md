@@ -24,9 +24,11 @@ on a Whisper → MEUSLI projector → EuroLLM pipeline:
 | **Family C** | removes the top-K attribute-centroid subspace from the projector output | closed-form fit only |
 | **PAP** (ours) | folds a closed-form LEACE eraser into the MEUSLI projector, then re-fits the decoder LoRA | closed-form fit + short LoRA fine-tune |
 
-Headline result: under the adaptive attacker, SAM's apparent protection
-disappears (speaker ID *rises* to 98.7%), while PAP drives it from 75.4% to 5.5%
-— near the 1.4% chance floor — at ≈1.4pp WER.
+Headline result: under the adaptive attacker (a linear probe retrained on the
+defended representations), SAM's apparent protection disappears (speaker ID
+*rises* to 98.7%), while PAP drives it from 75.4% to 5.5% — near the 1.4% chance
+floor — at ≈1.4pp WER. With a stronger adaptive attacker (a 2-layer MLP probe),
+PAP's speaker ID is 14.9%, against 72.2% on clean representations (Table IV).
 
 ---
 
