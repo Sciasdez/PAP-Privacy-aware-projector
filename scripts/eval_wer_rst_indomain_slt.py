@@ -18,7 +18,7 @@ Defenses (all per-frame on the projector output, matched to the privacy eval):
 
 Run inside container (GPU):
   CUDA_VISIBLE_DEVICES=5 python3 \\
-    "/workspace/ssepanta/SLT 2026/src/eval_wer_rst_indomain_slt.py" --device cuda:0
+    scripts/eval_wer_rst_indomain_slt.py" --device cuda:0
 
 Output: results/wer_rst_indomain_slt.json
 """
@@ -36,21 +36,20 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/src")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/examples/sam_privacy")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
+sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
+sys.path.insert(0, _cfg.VENDOR)
 sys.path.insert(0, str(Path(__file__).parent))
 
 from fit_leace_projector_slt import fit_leace
 from eval_sam_rst_ac_slt import build_attack_probe, pgd_z, fit_probe
 
 from slt_config import RST_META_CSV as CSV  # noqa: E402
-Z_CACHE = "/workspace/ssepanta/SLT 2026/results/z_cache"
-OUT_DIR = "/workspace/ssepanta/SLT 2026/results"
-MEUSLI_CKPT = ("/workspace/.cache/huggingface/hub/"
-               "models--SpeechTek--MEUSLI_projector_v2/snapshots/"
-               "5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt")
-LLM_PATH = "/workspace/SLAM-LLM/models/eurollm-1.7b-instruct"
+Z_CACHE = _cfg.Z_CACHE
+OUT_DIR = _cfg.OUT_DIR
+MEUSLI_CKPT = _cfg.MEUSLI_CKPT
+LLM_PATH = _cfg.LLM_PATH
 
 RAVDESS_STMT = {"01": "kids are talking by the door",
                 "02": "dogs are sitting by the door"}

@@ -25,11 +25,11 @@ target exactly), in the SAME convention as fit_leace_projector_slt.py:
     linear2.weight' = P @ Wl ;   linear2.bias' = P @ bl + A @ mu
 
 Run (CPU is fine; projector load needs the ckpt path):
-  python3 "/workspace/ssepanta/SLT 2026/src/fit_familyc_projector_slt.py" \\
-      --clean_z   /workspace/ssepanta/SLT 2026/results/z_cache/cv_meusli_v2.npz \\
-      --meusli_ckpt /workspace/.cache/huggingface/hub/models--SpeechTek--MEUSLI_projector_v2/snapshots/5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt \\
+  python3 scripts/fit_familyc_projector_slt.py" \\
+      --clean_z   data/z_cache/cv_meusli_v2.npz \\
+      --meusli_ckpt $SLT_MEUSLI_CKPT \\
       --K 20 \\
-      --out /workspace/ssepanta/vpc2026/checkpoints/meusli_d_familyc_k20/projector_familyc_k20.pt
+      --out checkpoints/meusli_d_familyc_k20/projector_familyc_k20.pt
 
 Output: projector_familyc_k20.pt (drop-in for refit_lora_leace_slt.py --leace_proj
 and eval_wer_xd_lora_slt.py --xd_ckpt) + familyc_meta.json.
@@ -45,7 +45,8 @@ import numpy as np
 import torch
 
 import sys
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
 sys.path.insert(0, str(Path(__file__).parent))
 
 from sklearn.linear_model import LogisticRegression

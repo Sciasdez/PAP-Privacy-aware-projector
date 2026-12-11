@@ -35,20 +35,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 # ── paths ──────────────────────────────────────────────────────────────────────
 
-METADATA_CSV   = "/workspace/ssepanta/SLAM-LLM/examples/sam_privacy/privacy_metadata_cv_stage.csv"
-LABEL_ENC_JSON = (
-    "/workspace/ssepanta/SLAM-LLM/outputs/"
-    "stage_sam_cv_projector_speakerid_real/label_encoders.json"
-)
-Z_CACHE_BASE   = "/workspace/ssepanta/SLT 2026/results/z_cache"
-OUT_DIR        = "/workspace/ssepanta/SLT 2026/results"
+METADATA_CSV   = _cfg.CV_META_CSV_FULL
+LABEL_ENC_JSON = _cfg.LABEL_ENC
+Z_CACHE_BASE   = _cfg.Z_CACHE
+OUT_DIR        = _cfg.OUT_DIR
 
 SEED           = 42
 N_TRAIN_MAX    = 8_192

@@ -9,12 +9,11 @@ The in-domain train rows are byte-identical (audio_path order) to the
 rst_train_ac_test train rows, so rst_meusli_v2.npz Z_tr already aligns with the
 in-domain train labels; only the 752-utt in-domain TEST needs extracting here.
 
-Run inside container (GPU for Whisper):
-  CUDA_VISIBLE_DEVICES=0 python3 \\
-    "/workspace/ssepanta/SLT 2026/src/extract_rst_indomain_z_slt.py" \\
+Run (GPU for Whisper; set SLT_MEUSLI_CKPT, see README):
+  CUDA_VISIBLE_DEVICES=0 python3 scripts/extract_rst_indomain_z_slt.py \\
       --split test --device cuda:0
 
-Output: results/z_cache/rst_indomain_<split>_meusli_v2.npz  (key: Z, shape (n,2048))
+Output: data/z_cache/rst_indomain_<split>_meusli_v2.npz  (key: Z, shape (n,2048))
 """
 from __future__ import annotations
 
@@ -26,13 +25,9 @@ import pandas as pd
 import torch
 
 import sys
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
 
-from slt_config import RST_META_CSV as CSV  # noqa: E402
-MEUSLI_CKPT = ("/workspace/.cache/huggingface/hub/"
-               "models--SpeechTek--MEUSLI_projector_v2/snapshots/"
-               "5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt")
-Z_CACHE = "/workspace/ssepanta/SLT 2026/results/z_cache"
+from slt_config import RST_META_CSV as CSV, MEUSLI_CKPT, Z_CACHE, VENDOR  # noqa: E402
+sys.path.insert(0, VENDOR)
 SR = 16_000
 MAX_SAMPLES = SR * 10
 BATCH_SIZE = 16

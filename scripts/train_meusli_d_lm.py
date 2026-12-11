@@ -33,10 +33,10 @@ Data:
 
 Usage:
     CUDA_VISIBLE_DEVICES=0 python3 src/train_meusli_d_lm.py \\
-        --cache_dir   /workspace/ssepanta/vpc2026/cache/meusli_d \\
-        --out_dir     /workspace/ssepanta/vpc2026/checkpoints/meusli_d_lm \\
-        --meusli_ckpt /workspace/.cache/huggingface/hub/models--SpeechTek--MEUSLI_projector_v2/snapshots/5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt \\
-        --llm_path    /workspace/SLAM-LLM/models/eurollm-1.7b-instruct \\
+        --cache_dir   cache/meusli_d \\
+        --out_dir     checkpoints/meusli_d_lm \\
+        --meusli_ckpt $SLT_MEUSLI_CKPT \\
+        --llm_path    $SLT_EUROLLM \\
         --device cuda:0
 
 Resume from checkpoint (no --restart):
@@ -63,8 +63,9 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 import os
 import sys
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/src")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
+sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
 
 from whisper_anon.meusli_d.model import MeusliDProjector, SpeakerClassifier, gradient_reversal
 

@@ -15,7 +15,7 @@ in-domain.
 
 Run inside container (GPU):
   CUDA_VISIBLE_DEVICES=5 python3 \\
-    "/workspace/ssepanta/SLT 2026/src/eval_sam_rst_indomain_slt.py" --device cuda:0
+    scripts/eval_sam_rst_indomain_slt.py" --device cuda:0
 
 Caches: z_cache/rst_indomain_{test,train}_sam_emotion.npz
 Output: results/sam_rst_indomain_slt.json
@@ -32,7 +32,8 @@ from sklearn.preprocessing import LabelEncoder
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/examples/sam_privacy")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
 
 from eval_sam_rst_ac_slt import (
     build_attack_probe, fit_probe, probe_acc, attack_split, build_controller,

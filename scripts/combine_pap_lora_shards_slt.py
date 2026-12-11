@@ -8,14 +8,14 @@ macro-average of per-utterance WER, so the full-test value is
 identical to a single whole-set run. Clean baseline is taken from the existing
 full-test no-LoRA run (same clean system), so we report clean -> defended.
 
-Run (host):  python3 "/raid/home/stek/ssepanta/SLT 2026/src/combine_pap_lora_shards_slt.py"
+Run:  python3 scripts/combine_pap_lora_shards_slt.py
 """
 from __future__ import annotations
 import glob
 import json
 from pathlib import Path
 
-RES = Path("/raid/home/stek/ssepanta/SLT 2026/results")
+from slt_config import RESULTS as RES
 SHARD_GLOB = str(RES / "wer_pap_lora_full_shard*of*.json")
 CLEAN_SRC = RES / "wer_pap_noLoRA_cv_slt.json"   # full-test clean baseline (7.876%)
 OUT = RES / "wer_pap_lora_full_cv_slt.json"

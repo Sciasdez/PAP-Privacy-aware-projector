@@ -10,29 +10,28 @@ Results saved to: results/family_c_sweep_slt.json
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import sys
 
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
 
 # ── paths ─────────────────────────────────────────────────────────────────────
 
-LABEL_ENC_JSON = (
-    "/workspace/ssepanta/SLAM-LLM/outputs/"
-    "stage_sam_cv_projector_speakerid_real/label_encoders.json"
-)
+LABEL_ENC_JSON = _cfg.LABEL_ENC
 from slt_config import CV_META_CSV as METADATA_CSV  # noqa: E402
-RST_CACHE_DIR  = (
-    "/workspace/ssepanta/SLAM-LLM/outputs/"
-    "rst_train_ac_test_projector_emotion/stage_cache"
-)
-Z_CACHE_BASE   = "/workspace/ssepanta/SLT 2026/results/z_cache"
+# Superseded RST->AC cross-corpus stage cache (not shipped). Only feeds the
+# optional rst_emotion fields below, which no paper figure/table uses; the
+# sweep skips them when this directory is absent.
+RST_CACHE_DIR  = os.environ.get("SLT_RST_AC_STAGE_CACHE", "")
+Z_CACHE_BASE   = _cfg.Z_CACHE
 from slt_config import OUT_DIR  # noqa: E402
 
 K_VALUES       = [2, 5, 10, 20, 30, 50]
@@ -146,13 +145,19 @@ def main():
     print("[2] Loading CV labels...")
     tr_labels, te_labels = load_cv_labels()
 
-    print("[3] Loading RST→AC stage cache...")
-    Z_rst_tr, y_rst_tr = load_rst_z("train")
-    Z_rst_te, y_rst_te = load_rst_z("test")
-    rst_base = probe_accuracy(
-        *fit_probe(Z_rst_tr.astype(np.float64), y_rst_tr),
-        Z_rst_te.astype(np.float64), y_rst_te)
-    print(f"    RST emotion baseline: {rst_base:.1%}")
+    have_rst = bool(RST_CACHE_DIR) and Path(RST_CACHE_DIR).is_dir()
+    rst_base = None
+    if have_rst:
+        print("[3] Loading RST→AC stage cache...")
+        Z_rst_tr, y_rst_tr = load_rst_z("train")
+        Z_rst_te, y_rst_te = load_rst_z("test")
+        rst_base = probe_accuracy(
+            *fit_probe(Z_rst_tr.astype(np.float64), y_rst_tr),
+            Z_rst_te.astype(np.float64), y_rst_te)
+        print(f"    RST emotion baseline: {rst_base:.1%}")
+    else:
+        print("[3] RST→AC stage cache not available (SLT_RST_AC_STAGE_CACHE unset) "
+              "-- skipping the optional rst_emotion fields")
 
     print("[4] MEUSLI v2 baseline CV probe...")
     v2_cv = probe_all_fresh(Z_tr, tr_labels, Z_te, te_labels)
@@ -172,16 +177,19 @@ def main():
         smsr   = compute_smsr(Z_tr, tr_labels, Z_te, Z_fc_te,
                               CV_TARGET, CV_NONTARGETS)
 
-        # RST emotion
-        Z_rst_fc_tr = apply_subspace(Z_rst_tr.astype(np.float64), P, mu)
-        Z_rst_fc_te = apply_subspace(Z_rst_te.astype(np.float64), P, mu)
-        rst_fc = probe_accuracy(
-            *fit_probe(Z_rst_fc_tr, y_rst_tr), Z_rst_fc_te, y_rst_te)
+        # RST emotion (optional, superseded setting)
+        rst_fc = None
+        if have_rst:
+            Z_rst_fc_tr = apply_subspace(Z_rst_tr.astype(np.float64), P, mu)
+            Z_rst_fc_te = apply_subspace(Z_rst_te.astype(np.float64), P, mu)
+            rst_fc = probe_accuracy(
+                *fit_probe(Z_rst_fc_tr, y_rst_tr), Z_rst_fc_te, y_rst_te)
 
         for attr, acc in cv_res.items():
             print(f"    {attr:12s}: {acc:.1%}  (Δ {acc - v2_cv[attr]:+.1%})")
         print(f"    SMSR joint:   {smsr['joint']:.3f}")
-        print(f"    RST emotion:  {rst_fc:.1%}  (Δ {rst_fc - rst_base:+.1%})")
+        if have_rst:
+            print(f"    RST emotion:  {rst_fc:.1%}  (Δ {rst_fc - rst_base:+.1%})")
         print(f"    Explained var: {explained:.1%}")
 
         results[K] = {
@@ -190,14 +198,14 @@ def main():
             "delta_vs_v2":         {a: cv_res[a] - v2_cv[a] for a in v2_cv},
             "smsr_joint":          smsr["joint"],
             "smsr_per_attr":       smsr["per_nontarget"],
-            "rst_emotion":         float(rst_fc),
-            "rst_emotion_delta":   float(rst_fc - rst_base),
+            "rst_emotion":         None if rst_fc is None else float(rst_fc),
+            "rst_emotion_delta":   None if rst_fc is None else float(rst_fc - rst_base),
         }
 
     out_data = {
         "K_values":             K_VALUES,
         "meusli_v2_baseline":   v2_cv,
-        "rst_emotion_baseline": float(rst_base),
+        "rst_emotion_baseline": None if rst_base is None else float(rst_base),
         "sweep":                {str(k): v for k, v in results.items()},
     }
     out_path = out_dir / "family_c_sweep_slt.json"
@@ -216,12 +224,13 @@ def main():
     print(f"{'v2'::<6}", end="")
     for a in attrs:
         print(f"  {v2_cv[a]:>7.1%}", end="")
-    print(f"  {'—':>6}  {rst_base:>7.1%}  {'—':>8}")
+    _pct = lambda v: f"{v:>7.1%}" if v is not None else f"{'n/a':>7}"
+    print(f"  {'—':>6}  {_pct(rst_base)}  {'—':>8}")
     for K, r in results.items():
         print(f"{K:<6}", end="")
         for a in attrs:
             print(f"  {r['cv'][a]:>7.1%}", end="")
-        print(f"  {r['smsr_joint']:>6.3f}  {r['rst_emotion']:>7.1%}  {r['explained_variance']:>7.1%}")
+        print(f"  {r['smsr_joint']:>6.3f}  {_pct(r['rst_emotion'])}  {r['explained_variance']:>7.1%}")
     print("="*72)
 
 

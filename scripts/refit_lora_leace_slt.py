@@ -11,13 +11,13 @@ No adversary, no confusion/GRL term — just LM loss under MEUSLI's prompt, with
 same CV-native data path and CV dev-lm hard-stop as train_meusli_d_lm_conf.py.
 
 Run inside container (GPU):
-  CUDA_VISIBLE_DEVICES=0 python3 "/workspace/ssepanta/SLT 2026/src/refit_lora_leace_slt.py" \\
-      --cv_cache_dir /workspace/ssepanta/vpc2026/cache/cv_meusli_d \\
-      --leace_proj   /workspace/ssepanta/vpc2026/checkpoints/meusli_d_leace/projector_leace.pt \\
-      --out_dir      /workspace/ssepanta/vpc2026/checkpoints/meusli_d_leace \\
-      --meusli_ckpt  /workspace/.cache/huggingface/hub/models--SpeechTek--MEUSLI_projector_v2/snapshots/5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt \\
-      --llm_path     /workspace/SLAM-LLM/models/eurollm-1.7b-instruct \\
-      --cv_meta_csv  /workspace/ssepanta/SLAM-LLM/examples/sam_privacy/privacy_metadata_cv_stage.csv \\
+  CUDA_VISIBLE_DEVICES=0 python3 scripts/refit_lora_leace_slt.py" \\
+      --cv_cache_dir cache/cv_meusli_d \\
+      --leace_proj   checkpoints/meusli_d_leace/projector_leace.pt \\
+      --out_dir      checkpoints/meusli_d_leace \\
+      --meusli_ckpt  $SLT_MEUSLI_CKPT \\
+      --llm_path     $SLT_EUROLLM \\
+      --cv_meta_csv  $SLT_CV_META_FULL \\
       --epochs 8 --device cuda:0
 
 Output: lora_epoch_NNN.pt per epoch (pair with projector_leace.pt in eval).
@@ -37,8 +37,9 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 import os
 import sys
 os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/src")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
+sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
 
 from whisper_anon.meusli_d.model import MeusliDProjector
 

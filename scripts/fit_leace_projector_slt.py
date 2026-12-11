@@ -30,10 +30,10 @@ METHOD
   speaker-informative — the erasure guarantee is preserved by construction.
 
 Run inside container (CPU is fine for the fit; projector load needs the ckpt path):
-  python3 "/workspace/ssepanta/SLT 2026/src/fit_leace_projector_slt.py" \\
-      --clean_z   /workspace/ssepanta/SLT 2026/results/z_cache/cv_meusli_v2.npz \\
-      --meusli_ckpt /workspace/.cache/huggingface/hub/models--SpeechTek--MEUSLI_projector_v2/snapshots/5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt \\
-      --out /workspace/ssepanta/vpc2026/checkpoints/meusli_d_leace/projector_leace.pt
+  python3 scripts/fit_leace_projector_slt.py" \\
+      --clean_z   data/z_cache/cv_meusli_v2.npz \\
+      --meusli_ckpt $SLT_MEUSLI_CKPT \\
+      --out checkpoints/meusli_d_leace/projector_leace.pt
 
 Output: projector_leace.pt (drop-in for eval_xd_v3_probe_slt --ckpt /
 eval_wer_xd_lora_slt --xd_ckpt) + leace_meta.json (rank, sanity probe acc).
@@ -50,7 +50,8 @@ import pandas as pd
 import torch
 
 import sys
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler

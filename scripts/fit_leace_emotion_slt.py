@@ -19,10 +19,10 @@ so we see emotion suppression immediately without GPU.
 
 Run inside container (CPU, seconds; emotion labels via mmap so the 14GB stage
 cache is not fully loaded):
-  python3 "/workspace/ssepanta/SLT 2026/src/fit_leace_emotion_slt.py" \\
-      --clean_z   "/workspace/ssepanta/SLT 2026/results/z_cache/rst_meusli_v2.npz" \\
-      --meusli_ckpt /workspace/.cache/huggingface/hub/models--SpeechTek--MEUSLI_projector_v2/snapshots/5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt \\
-      --out /workspace/ssepanta/vpc2026/checkpoints/meusli_d_leace_emotion/projector_leace_emotion.pt
+  python3 scripts/fit_leace_emotion_slt.py" \\
+      --clean_z   data/z_cache/rst_meusli_v2.npz" \\
+      --meusli_ckpt $SLT_MEUSLI_CKPT \\
+      --out checkpoints/meusli_d_leace_emotion/projector_leace_emotion.pt
 
 Then (GPU) the full Table V AC row:
   eval_xd_v3_probe_slt.py --ckpt .../projector_leace_emotion.pt --tag leace_emotion
@@ -39,7 +39,8 @@ import torch
 
 import sys
 sys.path.insert(0, str(Path(__file__).parent))
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler

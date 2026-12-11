@@ -22,7 +22,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
 
 from whisper_anon.feature_extraction import ContentFeatureExtractor
 from whisper_anon.meusli_d.model import MeusliDProjector
@@ -39,17 +40,14 @@ MEUSLI_V2_CKPT = (
     "5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt"
 )
 SUBSPACE_NPZ   = "/workspace/ssepanta/vpc2026/reports/family_c/subspace_k20.npz"
-METADATA_CSV   = "/workspace/ssepanta/SLAM-LLM/examples/sam_privacy/privacy_metadata_cv_stage.csv"
-LABEL_ENC_JSON = (
-    "/workspace/ssepanta/SLAM-LLM/outputs/"
-    "stage_sam_cv_projector_speakerid_real/label_encoders.json"
-)
+METADATA_CSV   = _cfg.CV_META_CSV_FULL
+LABEL_ENC_JSON = _cfg.LABEL_ENC
 RST_CACHE_DIR  = (
     "/workspace/ssepanta/SLAM-LLM/outputs/"
     "rst_train_ac_test_projector_emotion/stage_cache"
 )
-OUT_DIR      = "/workspace/ssepanta/SLT 2026/results"
-Z_CACHE_FILE = "/workspace/ssepanta/SLT 2026/results/z_cache/cv_meusli_v2.npz"
+OUT_DIR      = _cfg.OUT_DIR
+Z_CACHE_FILE = str(Path(_cfg.Z_CACHE) / "cv_meusli_v2.npz")
 
 SR          = 16_000
 MAX_SAMPLES = SR * 10

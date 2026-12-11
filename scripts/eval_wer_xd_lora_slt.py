@@ -19,9 +19,9 @@ Matches the MEUSLI paper exactly: EuroLLM-1.7B-Instruct, q/v LoRA r=8 α=32,
 linear projector (ds_rate 5), prompt "Transcribe speech to text.".
 
 Run inside container (GPU):
-  CUDA_VISIBLE_DEVICES=0 python3 "/workspace/ssepanta/SLT 2026/src/eval_wer_xd_lora_slt.py" \
-      --xd_ckpt /workspace/ssepanta/vpc2026/checkpoints/meusli_d_lm_conf/projector_epoch_NNN.pt \
-      --xd_lora /workspace/ssepanta/vpc2026/checkpoints/meusli_d_lm_conf/lora_epoch_NNN.pt \
+  CUDA_VISIBLE_DEVICES=0 python3 scripts/eval_wer_xd_lora_slt.py" \
+      --xd_ckpt checkpoints/meusli_d_lm_conf/projector_epoch_NNN.pt \
+      --xd_lora checkpoints/meusli_d_lm_conf/lora_epoch_NNN.pt \
       --n_samples 1000 --device cuda:0
 
 Output: results/wer_xd_lora_cv_slt.json
@@ -39,19 +39,16 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/src")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/examples/sam_privacy")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
+sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
+sys.path.insert(0, _cfg.VENDOR)
 
 METADATA_CSV = (
-    "/workspace/ssepanta/SLAM-LLM/examples/sam_privacy/privacy_metadata_cv_stage.csv"
+    "$SLT_CV_META_FULL"
 )
-LLM_PATH = "/workspace/SLAM-LLM/models/eurollm-1.7b-instruct"
-MEUSLI_CKPT = (
-    "/workspace/.cache/huggingface/hub/"
-    "models--SpeechTek--MEUSLI_projector_v2/snapshots/"
-    "5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt"
-)
+LLM_PATH = _cfg.LLM_PATH
+MEUSLI_CKPT = _cfg.MEUSLI_CKPT
 from slt_config import OUT_DIR  # noqa: E402
 # MEUSLI's single training prompt (HF card / paper §2.2).
 MEUSLI_PROMPT = "Transcribe speech to text."

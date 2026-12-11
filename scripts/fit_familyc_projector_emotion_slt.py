@@ -12,11 +12,11 @@ Subspace matches eval_adaptive_smsr_rst_indomain_slt.py / eval_wer_rst_indomain_
   linear2.bias' = (I-P) bl + P mu.
 
 Run (CPU):
-  python3 "/workspace/ssepanta/SLT 2026/src/fit_familyc_projector_emotion_slt.py" \\
-      --clean_z /workspace/ssepanta/SLT 2026/results/z_cache/rst_meusli_v2.npz \\
-      --rst_csv /workspace/ssepanta/SLAM-LLM/examples/sam_privacy/privacy_metadata_rst_indomain.csv \\
-      --meusli_ckpt /workspace/.cache/huggingface/hub/models--SpeechTek--MEUSLI_projector_v2/snapshots/5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt \\
-      --out /workspace/ssepanta/vpc2026/checkpoints/meusli_d_familyc_emotion/projector_familyc_emotion_k6.pt
+  python3 scripts/fit_familyc_projector_emotion_slt.py" \\
+      --clean_z data/z_cache/rst_meusli_v2.npz \\
+      --rst_csv data/metadata/privacy_metadata_rst_indomain.csv.gz \\
+      --meusli_ckpt $SLT_MEUSLI_CKPT \\
+      --out checkpoints/meusli_d_familyc_emotion/projector_familyc_emotion_k6.pt
 """
 from __future__ import annotations
 
@@ -29,7 +29,8 @@ import pandas as pd
 import torch
 
 import sys
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
 
 K_EMOTION = 6
 

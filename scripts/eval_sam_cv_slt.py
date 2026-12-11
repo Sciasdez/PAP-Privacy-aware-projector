@@ -17,7 +17,7 @@ Produces:
   z_cache/cv_meusli_sam_tr.npz    — defended train Z (mean-pooled, N_ADAPT × 2048)
 
 Run inside container (GPU required):
-  CUDA_VISIBLE_DEVICES=0 python3 "/workspace/ssepanta/SLT 2026/src/eval_sam_cv_slt.py"
+  CUDA_VISIBLE_DEVICES=0 python3 scripts/eval_sam_cv_slt.py"
 
 Optional flags:
   --n_wer        N   (default 1000) test samples for WER (same seed as wer_cv_slt.py)
@@ -42,9 +42,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/src")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/examples/sam_privacy")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
+sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
+sys.path.insert(0, _cfg.VENDOR)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler
@@ -56,10 +57,8 @@ from slt_config import CV_META_CSV_FULL as METADATA_CSV  # noqa: E402  (tier 2: 
 from slt_config import LABEL_ENC as LABEL_ENC_JSON  # noqa: E402
 from slt_config import Z_CACHE as Z_CACHE_BASE  # noqa: E402
 from slt_config import OUT_DIR  # noqa: E402
-MEUSLI_CKPT    = ("/workspace/.cache/huggingface/hub/"
-                  "models--SpeechTek--MEUSLI_projector_v2/snapshots/"
-                  "5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt")
-LLM_PATH       = "/workspace/SLAM-LLM/models/eurollm-1.7b-instruct"
+MEUSLI_CKPT    = _cfg.MEUSLI_CKPT
+LLM_PATH       = _cfg.LLM_PATH
 
 N_TRAIN_MAX    = 8_192
 SEED           = 42

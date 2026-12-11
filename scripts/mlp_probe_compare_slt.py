@@ -23,8 +23,8 @@ eval on defended test Z), both a linear (logistic regression) and a nonlinear
 SMSR^adapt.
 
 Run (CPU, ~10-15 min):
-  python3 "/workspace/ssepanta/SLT 2026/src/mlp_probe_compare_slt.py" \\
-      --clean_z "/workspace/ssepanta/SLT 2026/results/z_cache/cv_meusli_v2.npz"
+  python3 scripts/mlp_probe_compare_slt.py" \\
+      --clean_z data/z_cache/cv_meusli_v2.npz"
 
 Output: results/mlp_probe_compare_cv_slt.json
 """

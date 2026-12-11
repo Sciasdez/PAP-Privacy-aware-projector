@@ -45,8 +45,9 @@ RST_META_CSV  = (
     "/raid/home/stek/ssepanta/SLAM-LLM/examples/sam_privacy/"
     "privacy_metadata_rst_train_ac_test.csv"
 )
-Z_CACHE_BASE  = "/raid/home/stek/ssepanta/SLT 2026/results/z_cache"
-OUT_DIR       = "/raid/home/stek/ssepanta/SLT 2026/results"
+import slt_config as _cfg  # noqa: E402
+Z_CACHE_BASE  = _cfg.Z_CACHE
+OUT_DIR       = _cfg.OUT_DIR
 SEED          = 42
 
 # Expected sanity-check probe accs (from Table V fixed-probe results, ±2pp tolerance)

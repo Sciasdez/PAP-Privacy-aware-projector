@@ -28,7 +28,7 @@ Protocol:
     corresponding train split (AC train for non-targets, RST train for emotion).
 
 Run inside container (GPU required):
-  CUDA_VISIBLE_DEVICES=0 python3 "/workspace/ssepanta/SLT 2026/src/eval_sam_rst_ac_slt.py"
+  CUDA_VISIBLE_DEVICES=0 python3 scripts/eval_sam_rst_ac_slt.py"
 
 Output:
   results/sam_rst_ac_slt.json          — probe accs + SMSR^adapt
@@ -49,9 +49,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/src")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/examples/sam_privacy")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
+sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
+sys.path.insert(0, _cfg.VENDOR)
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import LabelEncoder, StandardScaler
@@ -65,12 +66,10 @@ AC_META_CSV   = ("/workspace/ssepanta/SLAM-LLM/examples/sam_privacy/"
                  "privacy_metadata_rst_train_ac_test.csv")
 AC_TRAIN_META_CSV = ("/workspace/ssepanta/SLAM-LLM/examples/sam_privacy/"
                      "privacy_metadata_ac_multi_stage_en_it.csv")
-Z_CACHE_BASE  = "/workspace/ssepanta/SLT 2026/results/z_cache"
-OUT_DIR       = "/workspace/ssepanta/SLT 2026/results"
-MEUSLI_CKPT   = ("/workspace/.cache/huggingface/hub/"
-                 "models--SpeechTek--MEUSLI_projector_v2/snapshots/"
-                 "5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt")
-LLM_PATH      = "/workspace/SLAM-LLM/models/eurollm-1.7b-instruct"
+Z_CACHE_BASE  = _cfg.Z_CACHE
+OUT_DIR       = _cfg.OUT_DIR
+MEUSLI_CKPT   = _cfg.MEUSLI_CKPT
+LLM_PATH      = _cfg.LLM_PATH
 
 SEED          = 42
 Z_DIM         = 2048

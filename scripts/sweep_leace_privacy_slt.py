@@ -23,8 +23,8 @@ refit_lora_leace_slt.py / the handoff command); this script writes the dense
 privacy curve those few WER points are plotted against.
 
 Run inside container (CPU, a few minutes):
-  python3 "/workspace/ssepanta/SLT 2026/src/sweep_leace_privacy_slt.py" \\
-      --clean_z "/workspace/ssepanta/SLT 2026/results/z_cache/cv_meusli_v2.npz" \\
+  python3 scripts/sweep_leace_privacy_slt.py" \\
+      --clean_z data/z_cache/cv_meusli_v2.npz" \\
       --ranks 1,2,4,8,16,32,50,70
 
 Output: results/leace_privacy_sweep_cv_slt.json

@@ -1,17 +1,28 @@
-# Privacy Leakage in Speech-LLMs: Detection and Mitigation — code & data
+# PAP: Privacy-Aware Projector
 
-Code, checkpoints and reference results for the SLT 2026 paper.
+**PAP is the privacy version of the MEUSLI projector.** MEUSLI is the
+multilingual speech projector of the SpeechTek group at FBK. It connects a
+Whisper encoder to an LLM for ASR. The original projector is here:
+[SpeechTek/MEUSLI_projector_v2](https://huggingface.co/SpeechTek/MEUSLI_projector_v2)
+(other variants: [SpeechTek on Hugging Face](https://huggingface.co/SpeechTek)).
+
+PAP starts from the MEUSLI projector and removes speaker information from its
+output. It folds a closed-form LEACE eraser into the projector weights, then
+re-fits the decoder LoRA so that ASR quality is kept.
+
+This repository has the code and reference results for the SLT 2026 paper
+*Privacy Leakage in Speech-LLMs: Detection and Mitigation*.
 
 The paper studies whether privacy defenses for speech-LLMs survive an **adaptive
 attacker** — one that retrains its probe on the defended representations rather
 than reusing the probe the defense was built to fool. It compares three defenses
-on a Whisper → projector → EuroLLM pipeline:
+on a Whisper → MEUSLI projector → EuroLLM pipeline:
 
 | | what it does | needs training? |
 |---|---|---|
 | **SAM** | adversarial perturbation of the log-mel input (inference-time) | no |
 | **Family C** | removes the top-K attribute-centroid subspace from the projector output | closed-form fit only |
-| **PAP** (ours) | folds a closed-form LEACE eraser into the projector, then re-fits the decoder LoRA | closed-form fit + short LoRA fine-tune |
+| **PAP** (ours) | folds a closed-form LEACE eraser into the MEUSLI projector, then re-fits the decoder LoRA | closed-form fit + short LoRA fine-tune |
 
 Headline result: under the adaptive attacker, SAM's apparent protection
 disappears (speaker ID *rises* to 98.7%), while PAP drives it from 75.4% to 5.5%
@@ -25,12 +36,15 @@ Reproduction is split in two tiers because they have very different requirements
 
 ### Tier 1 — every privacy/leakage number, CPU-only, self-contained
 
-**Runs from this repository alone.** No GPU, no audio, no model downloads.
+No GPU, no audio, no model downloads. Needs this repository plus the
+pre-extracted projector representations (`data/z_cache/`, 288 MB), which are
+distributed separately (see "Large files" below).
 Covers Table III (privacy columns), Table IV (both halves), Table V (privacy
 columns), and Figure 2a's source data — i.e. all the actual privacy claims.
 
 ```bash
 pip install -r requirements.txt
+# first place the z_cache .npz files under data/z_cache/ (see "Large files")
 bash scripts/reproduce_tier1.sh          # ~1-2 h on a many-core CPU box
 ```
 
@@ -83,23 +97,23 @@ results/       reference outputs: every number in the paper comes from these
 vendor/        in-house modules the GPU scripts import (whisper_anon, stage_sam_control)
 ```
 
-### Repository size — pick a hosting route before pushing
+### Large files
 
-The tree is ~497 MB: 209 MB of checkpoints and 288 MB of cached representations.
-Nothing exceeds GitHub's hard 100 MB per-file limit, but `cv_meusli_v2.npz` is
-95 MB — uncomfortably close. Three workable options:
+The git repository holds code, metadata and reference results only (~3 MB).
+The binaries are distributed separately:
 
-1. **Git LFS** for `*.pt` and `*.npz` — keeps the git history small; cloners
-   need `git lfs install`. Track with
-   `git lfs track "*.pt" "*.npz"` before the first commit.
-2. **Archive host (Zenodo / HuggingFace) for `checkpoints/` + `data/z_cache/`**,
-   with the git repo holding only code, results and metadata (~3 MB). Zenodo
-   also mints a DOI, which is convenient to cite. `checksums.sha256` lets a
-   cloner verify whatever they download.
-3. **Plain git** — works, but every clone pulls half a gigabyte.
+- `checkpoints/` (209 MB): the PAP projector (`meusli_d_leace/projector_leace.pt`,
+  `proj_r4.pt`), the PAP decoder LoRA (`lora_best_r70.pt`) and the Family C
+  projector + LoRA.
+- `data/z_cache/` (288 MB): pre-extracted projector representations, the
+  Tier-1 inputs.
 
-Whichever you choose, `checksums.sha256` is the integrity reference for the
-binaries.
+Download location: *to be added.* Place the files at the paths above;
+`checksums.sha256` lists the exact files and their hashes
+(`sha256sum -c checksums.sha256`).
+
+The `.npz` files are derived from Common Voice, RAVDESS, SAVEE and TESS. Use
+them under the terms of those corpora.
 
 ### A note on `data/metadata/privacy_metadata_cv_stage_slim.csv.gz`
 
@@ -112,16 +126,10 @@ We verified the slim file yields **bit-identical label arrays** to the full one
 (all 8 arrays, train and test). Tier-2 decoding needs the original file, since
 it reads `audio_path`.
 
-### Speaker count: 71 in the encoder, 69 in the experiments
+### Speaker count
 
-`label_encoders.json` lists 71 CV speakers, but two of them have no gender label.
-Every probe sample needs all four labels (speaker, gender, age, accent) for the
-joint SMSR, so the loaders drop those rows (`dropna`), leaving **69 speakers**.
-That is why the full LEACE rank is 68 (= 69 - 1). Train and test hold disjoint
-utterances from the same 69 speakers (closed-set identification), not disjoint
-speakers. Some result JSONs still record `n_speakers: 71` / `chance: 1/71`
-(taken from the encoder); the true chance level is 1/69 = 1.45%, which rounds
-to the same 1.4% the paper reports.
+`label_encoders.json` lists 71 speakers, but 2 have no gender label and are
+dropped. The experiments use 69 speakers (chance level 1.4%).
 
 ---
 
@@ -139,7 +147,7 @@ to the same 1.4% the paper reports.
 | Table V — SAM row | `eval_sam_rst_indomain_slt.py` | `results/sam_rst_indomain_slt.json` |
 | Table V — WER col | `eval_wer_rst_indomain_slt.py` | `results/wer_rst_indomain_slt.json` (PAP cell: see "Known deviation" below) |
 | Fig 2a — PAP curve | `sweep_leace_privacy_slt.py` | `results/leace_privacy_sweep_cv_slt.json` |
-| Fig 2a — Family C curve | `eval_family_c_sweep_slt.py` | `results/family_c_sweep_slt.json` |
+| Fig 2a — Family C curve | `eval_family_c_sweep_slt.py` | `results/family_c_sweep_slt.json` (the `rst_emotion*` fields come from a superseded cross-corpus cache that is not shipped; they are skipped unless `SLT_RST_AC_STAGE_CACHE` is set, and no figure or table uses them) |
 | Fig 2 (rendering) | `plot_fig2_slt.py` | `figures/fig2_leakage_slt.pdf` |
 | Seed-variance appendix | `run_probe_seed_spread.sh` → `aggregate_probe_seed_spread.py` | `results/seed_spread/` |
 
@@ -201,3 +209,9 @@ fixed while preparing this release.
 
 Please cite the SLT 2026 paper. (BibTeX to be added once the proceedings entry
 is available.)
+
+## License
+
+The code is released under the Apache License 2.0 (see `LICENSE`). The
+upstream models (Whisper, EuroLLM, the MEUSLI projector) and the speech corpora
+keep their own licenses.

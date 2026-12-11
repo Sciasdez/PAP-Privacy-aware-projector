@@ -6,3 +6,8 @@ __pycache__/
 # local run outputs (keep the reference results/ that ship with the repo)
 verify_*/
 *.log.local
+
+# large binaries are distributed separately (README, "Large files")
+checkpoints/**/*.pt
+data/z_cache/
+repro_output/

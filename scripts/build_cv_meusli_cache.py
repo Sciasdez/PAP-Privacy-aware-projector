@@ -18,10 +18,10 @@ Output cache layout (mirrors the LibriSpeech meusli_d cache contract):
   {out_dir}/info.json        — {n_speakers, n_clips, seed, n_train}
 
 Run inside container (GPU for Whisper):
-  CUDA_VISIBLE_DEVICES=0 python3 "/workspace/ssepanta/SLT 2026/src/build_cv_meusli_cache.py" \
-      --csv       /workspace/ssepanta/SLAM-LLM/examples/sam_privacy/privacy_metadata_cv_stage.csv \
+  CUDA_VISIBLE_DEVICES=0 python3 scripts/build_cv_meusli_cache.py" \
+      --csv       $SLT_CV_META_FULL \
       --label_enc /workspace/ssepanta/SLAM-LLM/outputs/stage_sam_cv_projector_speakerid_real/label_encoders.json \
-      --out_dir   /workspace/ssepanta/vpc2026/cache/cv_meusli_d \
+      --out_dir   cache/cv_meusli_d \
       --n_train 8192 --device cuda:0
 """
 
@@ -36,8 +36,9 @@ import numpy as np
 import pandas as pd
 import torch
 
-sys.path.insert(0, "/workspace/ssepanta/vpc2026")
-sys.path.insert(0, "/workspace/ssepanta/SLAM-LLM/src")
+import slt_config as _cfg  # noqa: E402
+sys.path.insert(0, _cfg.VENDOR)
+sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
 
 SR = 16_000
 WHISPER_FRAMES = 1500   # Whisper-large-v3-turbo output frames for a 30s window

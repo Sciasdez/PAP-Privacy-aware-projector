@@ -10,7 +10,7 @@ Two panels, both from cached CPU results (no GPU):
      Linear erasure holds against the MLP for high-cardinality speaker but
      collapses for low-cardinality emotion.
 
-Run (CPU, on host):  python3 "/raid/home/stek/ssepanta/SLT 2026/src/plot_fig2_slt.py"
+Run (CPU, on host):  python3 scripts/plot_fig2_slt.py"
 Writes fig2_leakage_slt.{pdf,png} into figures/ and images/ (the tex include).
 """
 from __future__ import annotations
