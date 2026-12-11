@@ -117,9 +117,19 @@ The binaries are distributed separately:
 - `data/z_cache/` (288 MB): pre-extracted projector representations, the
   Tier-1 inputs.
 
-Download location: *to be added.* Place the files at the paths above;
-`checksums.sha256` lists the exact files and their hashes
-(`sha256sum -c checksums.sha256`).
+**Checkpoints:** download them from the
+[v1.0 release](https://github.com/Sciasdez/PAP-Privacy-aware-projector/releases/tag/v1.0)
+and unpack them at the repository root:
+
+```bash
+curl -L -O https://github.com/Sciasdez/PAP-Privacy-aware-projector/releases/download/v1.0/pap_checkpoints_v1.0.tar
+tar -xf pap_checkpoints_v1.0.tar          # creates checkpoints/
+grep checkpoints/ checksums.sha256 | sha256sum -c -
+```
+
+**`data/z_cache/`:** download location to be added.
+
+`checksums.sha256` lists the exact files and their hashes.
 
 The `.npz` files are derived from Common Voice, RAVDESS, SAVEE and TESS. Use
 them under the terms of those corpora.
