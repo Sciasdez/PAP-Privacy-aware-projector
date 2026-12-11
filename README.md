@@ -13,6 +13,11 @@ re-fits the decoder LoRA so that ASR quality is kept.
 This repository has the code and reference results for the SLT 2026 paper
 *Privacy Leakage in Speech-LLMs: Detection and Mitigation*.
 
+**Authors:** Siavosh Sepanta, Marco Matassoni, Alessio Brutti — Speech Tech Lab,
+Center for Augmented Intelligence, Fondazione Bruno Kessler (FBK), Trento, Italy.
+Developed within the EU Horizon Europe project ELOQUENCE (Grant Agreement
+No. 101135916); see "Acknowledgment" below.
+
 The paper studies whether privacy defenses for speech-LLMs survive an **adaptive
 attacker** — one that retrains its probe on the defended representations rather
 than reusing the probe the defense was built to fool. It compares three defenses
@@ -132,7 +137,8 @@ tar -xf pap_z_cache_v1.0.tar              # creates data/z_cache/
 sha256sum -c checksums.sha256             # all 17 files should say OK
 ```
 
-Tier 1 needs only `pap_z_cache_v1.0.tar`.
+Tier 1 needs only `pap_z_cache_v1.0.tar`. The checkpoints are released under
+CC-BY-4.0 (see "License").
 
 The `.npz` files are derived from Common Voice, RAVDESS, SAVEE and TESS. Use
 them under the terms of those corpora.
@@ -229,11 +235,35 @@ fixed while preparing this release.
 
 ## Citation
 
-Please cite the SLT 2026 paper. (BibTeX to be added once the proceedings entry
-is available.)
+If you use this code or the checkpoints, please cite:
+
+S. Sepanta, M. Matassoni, and A. Brutti, "Privacy Leakage in Speech-LLMs:
+Detection and Mitigation," in *Proc. IEEE Spoken Language Technology Workshop
+(SLT)*, 2026.
+
+```bibtex
+@inproceedings{sepanta2026pap,
+  title     = {Privacy Leakage in Speech-{LLMs}: Detection and Mitigation},
+  author    = {Sepanta, Siavosh and Matassoni, Marco and Brutti, Alessio},
+  booktitle = {Proc. IEEE Spoken Language Technology Workshop (SLT)},
+  year      = {2026}
+}
+```
 
 ## License
 
-The code is released under the Apache License 2.0 (see `LICENSE`). The
-upstream models (Whisper, EuroLLM, the MEUSLI projector) and the speech corpora
-keep their own licenses.
+Copyright 2026 Fondazione Bruno Kessler (FBK).
+
+| Part | License |
+|---|---|
+| Code in this repository | Apache License 2.0 (see `LICENSE` and `NOTICE`) |
+| Checkpoints (`pap_checkpoints_v1.0.tar`) | [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/). They are derived from the MEUSLI projector, which is also CC-BY-4.0. |
+| `vendor/slam_llm/` | MIT (see `vendor/slam_llm/LICENSE`) |
+| Pre-extracted representations (`pap_z_cache_v1.0.tar`) | derived from Common Voice, RAVDESS, SAVEE and TESS; use them under the terms of those corpora |
+
+The upstream models (Whisper, EuroLLM, the MEUSLI projector) and the speech
+corpora keep their own licenses.
+
+## Acknowledgment
+
+This work has received funding from the European Union’s Horizon Europe research and innovation programme under the project ELOQUENCE (Grant Agreement No. 101135916). Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.

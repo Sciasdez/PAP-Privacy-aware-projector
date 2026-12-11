@@ -1,0 +1,11 @@
+PAP: Privacy-Aware Projector
+Copyright 2026 Fondazione Bruno Kessler (FBK), Trento, Italy.
+
+This product includes software developed at the Speech Tech Lab, Center for
+Augmented Intelligence, Fondazione Bruno Kessler.
+
+vendor/slam_llm/ is derived from SLAM-LLM (https://github.com/X-LANCE/SLAM-LLM),
+Copyright (c) 2024 Ziyang Ma, licensed under the MIT License
+(see vendor/slam_llm/LICENSE).
+
+This work has received funding from the European Union’s Horizon Europe research and innovation programme under the project ELOQUENCE (Grant Agreement No. 101135916). Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them.
