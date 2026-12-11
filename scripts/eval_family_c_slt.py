@@ -22,8 +22,7 @@ import numpy as np
 import pandas as pd
 import torch
 
-import slt_config as _cfg  # noqa: E402
-sys.path.insert(0, _cfg.VENDOR)
+from slt_config import VENDOR; sys.path.insert(0, VENDOR)  # bundled whisper_anon, stage_sam_control
 
 from whisper_anon.feature_extraction import ContentFeatureExtractor
 from whisper_anon.meusli_d.model import MeusliDProjector
@@ -40,6 +39,7 @@ MEUSLI_V2_CKPT = (
     "5db38c6547f102734db9e4f52fd5f619fd04287d/model.pt"
 )
 SUBSPACE_NPZ   = "/workspace/ssepanta/vpc2026/reports/family_c/subspace_k20.npz"
+import slt_config as _cfg  # noqa: E402
 METADATA_CSV   = _cfg.CV_META_CSV_FULL
 LABEL_ENC_JSON = _cfg.LABEL_ENC
 RST_CACHE_DIR  = (

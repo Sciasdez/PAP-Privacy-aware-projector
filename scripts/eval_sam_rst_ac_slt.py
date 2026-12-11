@@ -49,10 +49,10 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-import slt_config as _cfg  # noqa: E402
-sys.path.insert(0, _cfg.VENDOR)
-sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
-sys.path.insert(0, _cfg.VENDOR)
+from slt_config import VENDOR; sys.path.insert(0, VENDOR)  # bundled whisper_anon, stage_sam_control
+from slt_config import SLAM_LLM_ROOT  # noqa: E402  (env SLT_SLAM_LLM)
+sys.path.insert(0, f"{SLAM_LLM_ROOT}/src")
+sys.path.insert(0, f"{SLAM_LLM_ROOT}/examples/sam_privacy")
 
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import LabelEncoder, StandardScaler
@@ -66,6 +66,7 @@ AC_META_CSV   = ("/workspace/ssepanta/SLAM-LLM/examples/sam_privacy/"
                  "privacy_metadata_rst_train_ac_test.csv")
 AC_TRAIN_META_CSV = ("/workspace/ssepanta/SLAM-LLM/examples/sam_privacy/"
                      "privacy_metadata_ac_multi_stage_en_it.csv")
+import slt_config as _cfg  # noqa: E402
 Z_CACHE_BASE  = _cfg.Z_CACHE
 OUT_DIR       = _cfg.OUT_DIR
 MEUSLI_CKPT   = _cfg.MEUSLI_CKPT

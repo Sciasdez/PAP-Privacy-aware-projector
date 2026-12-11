@@ -98,8 +98,12 @@ def main():
     y_tr, y_te, n_spk = aligned_labels()
     assert len(y_tr["spk"]) == len(Z_tr) and len(y_te["spk"]) == len(Z_te), \
         "label/Z misalignment"
-    chance = 1.0 / n_spk
-    print(f"Z_tr {Z_tr.shape}  Z_te {Z_te.shape}  n_spk={n_spk}  chance={chance:.4f}")
+    # n_spk (71) is the label-encoder size and only sets the one-hot width used by
+    # LEACE; 2 of those speakers have no gender label and are dropped, so the
+    # experiments see 69 speakers. Report that observed count and its chance level.
+    n_obs = len(np.unique(np.concatenate([y_tr["spk"], y_te["spk"]])))
+    chance = 1.0 / n_obs
+    print(f"Z_tr {Z_tr.shape}  Z_te {Z_te.shape}  n_spk={n_obs} (label space {n_spk})  chance={chance:.4f}")
 
     # Clean (rank 0) reference point
     def eval_point(Ztr_e, Zte_e):
@@ -128,7 +132,7 @@ def main():
         print(f"  rank {eff:3d}: spk={accs['spk']:.3f} gen={accs['gender']:.3f} "
               f"age={accs['age']:.3f} acc={accs['accent']:.3f} SMSR={smsr:.3f}")
 
-    out = {"setting": "cv", "target": "speaker_id", "n_speakers": n_spk,
+    out = {"setting": "cv", "target": "speaker_id", "n_speakers": n_obs, "label_space": n_spk,
            "chance": chance, "ridge": args.ridge, "curve": curve}
     out_path = Path(OUT_DIR) / "leace_privacy_sweep_cv_slt.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)

@@ -1,6 +1,6 @@
 {
   "description": "Adaptive SMSR, RST->RST in-domain emotion target",
-  "setting": "target=emotion; non-targets=[gender, accent, speaker]; probes on defended Z",
+  "setting": "target=emotion; non-targets=[gender, speaker]; probes on defended Z",
   "n_test": 752,
   "results": {
     "clean": {

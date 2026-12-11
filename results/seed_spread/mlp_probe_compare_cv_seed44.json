@@ -1,6 +1,7 @@
 {
-  "n_speakers": 71,
-  "chance": 0.014084507042253521,
+  "n_speakers": 69,
+  "label_space": 71,
+  "chance": 0.014492753623188406,
   "seed": 44,
   "results": {
     "clean": {

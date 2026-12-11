@@ -36,24 +36,21 @@ import pandas as pd
 import torch
 from torch.utils.data import DataLoader
 
-import slt_config as _cfg  # noqa: E402
-sys.path.insert(0, _cfg.VENDOR)
-sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
-sys.path.insert(0, _cfg.VENDOR)
+from slt_config import VENDOR; sys.path.insert(0, VENDOR)  # bundled whisper_anon, stage_sam_control
+from slt_config import SLAM_LLM_ROOT  # noqa: E402  (env SLT_SLAM_LLM)
+sys.path.insert(0, f"{SLAM_LLM_ROOT}/src")
+sys.path.insert(0, f"{SLAM_LLM_ROOT}/examples/sam_privacy")
 sys.path.insert(0, str(Path(__file__).parent))
 
 from fit_leace_projector_slt import fit_leace
 from eval_sam_rst_ac_slt import build_attack_probe, pgd_z, fit_probe
 
 from slt_config import RST_META_CSV as CSV  # noqa: E402
-Z_CACHE = _cfg.Z_CACHE
-OUT_DIR = _cfg.OUT_DIR
-MEUSLI_CKPT = _cfg.MEUSLI_CKPT
-LLM_PATH = _cfg.LLM_PATH
+from slt_config import Z_CACHE, OUT_DIR, MEUSLI_CKPT, LLM_PATH  # noqa: E402  (env SLT_*)
 
 RAVDESS_STMT = {"01": "kids are talking by the door",
                 "02": "dogs are sitting by the door"}
-SAVEE_MAP_PATH = f"{OUT_DIR}/savee_transcripts.json"
+from slt_config import SAVEE_MAP_PATH  # noqa: E402  (results/savee_transcripts.json in the release)
 
 
 def normalize(t: str) -> str:

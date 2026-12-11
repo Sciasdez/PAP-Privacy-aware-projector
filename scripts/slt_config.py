@@ -29,7 +29,8 @@ OUT_DIR = str(RESULTS)
 # pandas reads .csv.gz transparently; the slim CV file is column-reduced but
 # row-identical to the original, verified to yield bit-identical label arrays.
 CV_META_CSV = str(METADATA / "privacy_metadata_cv_stage_slim.csv.gz")
-RST_META_CSV = str(METADATA / "privacy_metadata_rst_indomain.csv.gz")
+RST_META_CSV = os.environ.get("SLT_RST_META",
+                              str(METADATA / "privacy_metadata_rst_indomain.csv.gz"))
 
 # Tier-2 only. The slim CV file above drops the columns the probe scripts never
 # read (audio_path, transcript, target, key, emotion) to get under GitHub's

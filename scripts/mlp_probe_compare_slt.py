@@ -114,8 +114,12 @@ def main():
     npz = np.load(args.clean_z)
     Z_tr, Z_te = npz["Z_tr"].astype(np.float64), npz["Z_te"].astype(np.float64)
     y_tr, y_te, n_spk = aligned_labels()
-    chance = 1.0 / n_spk
-    print(f"Z_tr {Z_tr.shape} Z_te {Z_te.shape} n_spk={n_spk} chance={chance:.4f}")
+    # n_spk (71) is the label-encoder size and only sets the one-hot width used by
+    # LEACE; 2 of those speakers have no gender label and are dropped, so the
+    # experiments see 69 speakers. Report that observed count and its chance level.
+    n_obs = len(np.unique(np.concatenate([y_tr["spk"], y_te["spk"]])))
+    chance = 1.0 / n_obs
+    print(f"Z_tr {Z_tr.shape} Z_te {Z_te.shape} n_spk={n_obs} (label space {n_spk}) chance={chance:.4f}")
 
     # Reconstruct defended representations
     Pfc, mufc = fit_subspace(Z_tr, y_tr["spk"], K=20)
@@ -133,7 +137,7 @@ def main():
         "pap":       (pap_tr, pap_te),
     }
 
-    out = {"n_speakers": n_spk, "chance": chance, "seed": SEED, "results": {}}
+    out = {"n_speakers": n_obs, "label_space": n_spk, "chance": chance, "seed": SEED, "results": {}}
     for name, (Ztr, Zte) in defenses.items():
         out["results"][name] = {}
         for kind in ["linear", "mlp"]:

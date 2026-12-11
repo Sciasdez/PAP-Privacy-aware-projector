@@ -45,8 +45,7 @@ import numpy as np
 import torch
 
 import sys
-import slt_config as _cfg  # noqa: E402
-sys.path.insert(0, _cfg.VENDOR)
+from slt_config import VENDOR; sys.path.insert(0, VENDOR)  # bundled whisper_anon, stage_sam_control
 sys.path.insert(0, str(Path(__file__).parent))
 
 from sklearn.linear_model import LogisticRegression

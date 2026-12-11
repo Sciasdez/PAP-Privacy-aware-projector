@@ -42,8 +42,8 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+from slt_config import VENDOR; sys.path.insert(0, VENDOR)  # bundled whisper_anon, stage_sam_control
 import slt_config as _cfg  # noqa: E402
-sys.path.insert(0, _cfg.VENDOR)
 sys.path.insert(0, f"{_cfg.SLAM_LLM_ROOT}/src")
 sys.path.insert(0, _cfg.VENDOR)
 

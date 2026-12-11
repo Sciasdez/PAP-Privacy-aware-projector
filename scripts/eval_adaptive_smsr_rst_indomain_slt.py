@@ -2,13 +2,14 @@
 SLT 2026 — Adaptive SMSR for the RST->RST *in-domain* affective setting
 (replacement for the degenerate RST->AC Table V).
 
-Target = emotion (7-class). Non-targets to preserve = gender (2), accent (3),
-speaker (30) --- all genuinely learnable in-domain, unlike the AC cross-corpus
-probes that collapsed to the majority-class floor. We report, for clean /
+Target = emotion (7-class). Non-targets to preserve = gender (2) and
+speaker (30) --- both genuinely learnable in-domain, unlike the AC cross-corpus
+probes that collapsed to the majority-class floor. (Accent is not used: in RST
+it only identifies the corpus; see NON_TARGETS below.) We report, for clean /
 Family C (K=6) / PAP (emotion LEACE):
     - probe accuracy on defended Z for emotion + each non-target (baseline->defended)
-    - SMSR^adapt = mean_i[ emotion_wrong AND gender_right AND accent_right AND
-                           speaker_right ]  over the 752 test utts
+    - SMSR^adapt = mean_i[ emotion_wrong AND gender_right AND speaker_right ]
+                   over the 752 test utts
 All probes are fresh logistic-regression probes trained on the *defended*
 representations (adaptive attacker), emotion on RST-train, non-targets on
 RST-train, all scored against ground-truth labels on RST-test.
@@ -137,7 +138,7 @@ def main():
 
     out = {
         "description": "Adaptive SMSR, RST->RST in-domain emotion target",
-        "setting": "target=emotion; non-targets=[gender, accent, speaker]; probes on defended Z",
+        "setting": "target=emotion; non-targets=[gender, speaker]; probes on defended Z",
         "n_test": int(len(y_emo_te)),
         "results": results,
     }

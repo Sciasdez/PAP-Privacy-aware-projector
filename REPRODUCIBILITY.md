@@ -78,9 +78,10 @@ pinned `scikit-learn==1.7.2`, not merely a nearby version.
 ### 5a. A handful of cells move by ≤0.4pp across library versions
 
 We initially assumed the split would be "linear probes are deterministic, MLP
-probes are stochastic". **We measured it, and that is wrong.** On CV, every MLP
-cell reproduced *exactly* while seven linear cells drifted; on RST it was the
-reverse — linear exact, MLP drifting.
+probes are stochastic". **We measured it, and that is wrong.** In the Sep-09
+pass, every CV MLP cell reproduced *exactly* while seven linear cells drifted; on
+RST it was the reverse — linear exact, MLP drifting. Which cells drift depends on
+the run (see the Dec-09 pass below), not on the probe type.
 
 What actually predicts drift is how much probability mass sits near a decision
 boundary. A cell whose predictions are decisive reproduces bit-exactly; a cell
@@ -98,6 +99,21 @@ Measured on 2026-09-09 (sklearn 1.7.1 / pandas 3.0.5 vs the pinned 1.7.2 / 2.3.3
 | CV speaker cells (the target), all PAP cells, both SMSR values | **exact** |
 | RST linear cells | **exact** |
 | RST MLP cells | 0.40 pp (16 predictions) |
+
+A third pass on **2026-12-09**, on a different machine (FBK Atlas, 16 CPU cores)
+and with the **pinned** versions from `requirements.txt`, shows that pinning the
+libraries is not enough to make every decimal exact: the hardware/BLAS also
+matters. This time the CV *MLP* gender cells drifted and almost every CV linear
+cell was exact:
+
+| | max drift (Dec-09, pinned versions) |
+|---|---|
+| CV MLP gender (clean and Family C) | 0.4067 pp (16 predictions) |
+| CV MLP SMSR (Family C) | 0.2034 pp |
+| CV linear cells | 0.0508 pp (Family C gender, 2 predictions); all others exact |
+| CV speaker cells (the target), all PAP cells | **exact** |
+| RST MLP emotion (clean / Family C) | 0.40 / 0.13 pp |
+| Table V privacy columns (all 18 values) | **exact** |
 
 A useful regularity: the **reported operating points are exact**, and it is the
 intermediate sweep points that wobble. Family C at K=20 reproduces exactly
@@ -176,6 +192,16 @@ nondeterminism. Nothing in the paper's argument depends on these decimals.
   were present in our own containers at re-verification time.
 - Tier-2 also downloads ~1.5 GB of EuroLLM weights on first run.
 - For bit-stable Tier-2 results, pin BLAS threads (`OMP_NUM_THREADS`) — see §5b.
+- Tier 1 also needs `torch` (imported by `fit_leace_projector_slt.py` and
+  `eval_family_c_sweep_slt.py`); the CPU build of 2.9.1 is enough. Found when
+  reproducing on a clean environment (FBK Atlas, 2026-12-09).
+- The scripts find the bundled `vendor/` modules through `slt_config.VENDOR`.
+  Earlier copies pointed at an internal path (`/workspace/ssepanta/vpc2026`)
+  instead, so Tier-2 imports of `whisper_anon` failed outside the authors' machines.
+- `eval_family_c_sweep_slt.py` (Fig 2a Family C curve) read its CV inputs from internal
+  paths; it now uses the bundled `data/z_cache` and `label_encoders.json`. Its extra
+  RST->AC emotion columns need an unshipped cross-corpus cache and are skipped (written
+  as null) unless `SLT_RST_AC_CACHE` points at it. Figure 2a does not use them.
 
 ## 7. Still not independently verified
 
