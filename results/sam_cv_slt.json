@@ -1,0 +1,47 @@
+{
+  "method": "SAM (PGD projector-guided)",
+  "attack": {
+    "eps": 0.08,
+    "alpha": 0.004,
+    "steps": 20
+  },
+  "n_test": 3934,
+  "n_adapt_train": 8192,
+  "probe_acc": {
+    "speaker_id": {
+      "clean": 0.753685815963396,
+      "defended": 0.0,
+      "delta": -0.753685815963396
+    },
+    "gender": {
+      "clean": 0.9260294865277071,
+      "defended": 0.5648195221148958,
+      "delta": -0.3612099644128113
+    },
+    "age_group": {
+      "clean": 0.8268937468225724,
+      "defended": 0.4313675648195221,
+      "delta": -0.39552618200305034
+    },
+    "accent": {
+      "clean": 0.8815455007625826,
+      "defended": 0.37671581087951195,
+      "delta": -0.5048296898830706
+    }
+  },
+  "wer": {
+    "clean": 0.07741018564768565,
+    "defended": 0.0788680389055389,
+    "delta": 0.0014578532578532477,
+    "n_samples": 1000
+  },
+  "adaptive_smsr": {
+    "joint": 0.0035587188612099642,
+    "target_flip_rate": 0.012709710218607015,
+    "per_nontarget": {
+      "gender": 0.9227249618708694,
+      "age_group": 0.8573970513472293,
+      "accent": 0.9079816980172852
+    }
+  }
+}

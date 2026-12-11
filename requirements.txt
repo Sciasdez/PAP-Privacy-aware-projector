@@ -1,0 +1,22 @@
+# Versions the published numbers were produced with.
+# requirements_frozen.txt holds the full environment dump; this is the subset
+# the release scripts actually import.
+
+# ── Tier 1: every privacy/leakage number (CPU-only, self-contained) ─────────
+numpy==1.26.4
+pandas==2.3.3
+scikit-learn==1.7.2
+scipy==1.16.3
+matplotlib==3.10.7        # only needed to render Figure 2
+
+# ── Tier 2: WER decoding (also needs audio corpora + HF checkpoints) ────────
+# torch is intentionally unpinned as to build/CUDA variant -- install the wheel
+# matching your CUDA, then the rest. Published runs used 2.9.1+cu128.
+# torch==2.9.1
+# torchaudio==2.9.1
+# transformers==4.57.6
+# peft==0.18.1
+# soundfile==0.13.1
+# librosa==0.11.0
+# jiwer==4.0.0
+# wandb                    # not used directly; imported transitively by slam_llm

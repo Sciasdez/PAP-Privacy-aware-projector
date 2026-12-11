@@ -1,0 +1,22 @@
+{
+  "description": "SAM (emotion PGD) RST->RST in-domain, Table V SAM row",
+  "eps": 0.08,
+  "alpha": 0.004,
+  "steps": 20,
+  "n_test": 752,
+  "results": {
+    "emo_base": 0.9295212765957447,
+    "fixed": {
+      "emotion": 0.0,
+      "gender": 0.9946808510638298,
+      "speaker_id": 0.9375
+    },
+    "adaptive": {
+      "emotion": 1.0,
+      "gender": 0.9986702127659575,
+      "speaker_id": 0.9601063829787234,
+      "smsr": 0.0,
+      "target_flip_rate": 0.0
+    }
+  }
+}

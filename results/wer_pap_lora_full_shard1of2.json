@@ -1,0 +1,18 @@
+{
+  "n_samples": 23210,
+  "count": 23210,
+  "sum_xd": 2162.4367114284064,
+  "sum_base": null,
+  "prompt": "Transcribe speech to text.",
+  "xd_ckpt": "/workspace/ssepanta/vpc2026/checkpoints/meusli_d_leace/proj_r70.pt",
+  "xd_lora": "/workspace/ssepanta/vpc2026/checkpoints/meusli_d_leace/r70/lora_best.pt",
+  "shard": {
+    "idx": 1,
+    "num": 2
+  },
+  "wer": {
+    "baseline_meusli_prompt": null,
+    "xd": 0.09316832018218037
+  },
+  "delta_xd": null
+}

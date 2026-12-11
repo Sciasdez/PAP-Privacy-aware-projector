@@ -1,0 +1,36 @@
+{
+  "setting": "RST->RST in-domain emotion; linear vs 2-layer MLP; non-targets gender+speaker",
+  "seed": 43,
+  "results": {
+    "clean": {
+      "linear": {
+        "emotion": 0.9295212765957447,
+        "smsr": null
+      },
+      "mlp": {
+        "emotion": 0.9361702127659575,
+        "smsr": null
+      }
+    },
+    "family_c_k6": {
+      "linear": {
+        "emotion": 0.1529255319148936,
+        "smsr": 0.8191489361702128
+      },
+      "mlp": {
+        "emotion": 0.9361702127659575,
+        "smsr": 0.05452127659574468
+      }
+    },
+    "pap_leace": {
+      "linear": {
+        "emotion": 0.1529255319148936,
+        "smsr": 0.8191489361702128
+      },
+      "mlp": {
+        "emotion": 0.9215425531914894,
+        "smsr": 0.06382978723404255
+      }
+    }
+  }
+}

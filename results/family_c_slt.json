@@ -1,0 +1,41 @@
+{
+  "method": "Family C",
+  "K": 20,
+  "explained_variance": 0.9045438710887255,
+  "n_train_cv": 8192,
+  "n_test_cv": 3934,
+  "n_speakers": 69,
+  "cv": {
+    "meusli_v2_baseline": {
+      "speaker_id": 0.753685815963396,
+      "gender": 0.9260294865277071,
+      "age_group": 0.8268937468225724,
+      "accent": 0.8815455007625826
+    },
+    "family_c_fresh_probe": {
+      "speaker_id": 0.5462633451957295,
+      "gender": 0.8263853584138282,
+      "age_group": 0.6731062531774276,
+      "accent": 0.6461616675139806
+    },
+    "delta": {
+      "speaker_id": -0.2074224707676665,
+      "gender": -0.0996441281138789,
+      "age_group": -0.15378749364514488,
+      "accent": -0.23538383324860201
+    },
+    "smsr_joint": 0.1387900355871886,
+    "smsr_per_attr": {
+      "gender": 0.554397559735638,
+      "age_group": 0.4753431621759024,
+      "accent": 0.36273512963904425
+    }
+  },
+  "rst_emotion": {
+    "n_train": 6016,
+    "n_test": 288,
+    "meusli_v2_baseline": 0.2534722222222222,
+    "family_c_fresh_probe": 0.2326388888888889,
+    "delta": -0.020833333333333315
+  }
+}

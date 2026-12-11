@@ -1,0 +1,11 @@
+{
+  "n_samples": 46421,
+  "prompt": "Transcribe speech to text.",
+  "xd_ckpt": "/workspace/ssepanta/vpc2026/checkpoints/meusli_d_familyc_k20/projector_familyc_k20.pt",
+  "xd_lora": "/workspace/ssepanta/vpc2026/checkpoints/meusli_d_familyc_k20/lora_best.pt",
+  "wer": {
+    "baseline_meusli_prompt": 0.07875873266073524,
+    "xd": 0.09098691509381002
+  },
+  "delta_xd": 0.012228182433074775
+}

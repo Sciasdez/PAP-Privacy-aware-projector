@@ -1,0 +1,20 @@
+{
+  "ckpt": "/workspace/ssepanta/vpc2026/checkpoints/meusli_d_leace/projector_leace.pt",
+  "tag": "leace",
+  "cv": {
+    "probe_acc": {
+      "spk": 0.05541433655312659,
+      "gender": 0.7780884595831215,
+      "age": 0.6334519572953736,
+      "accent": 0.5310116929334011
+    },
+    "smsr_adapt": 0.3477376715810879
+  },
+  "ac": {
+    "emotion": 0.25,
+    "gender_fix": 0.56,
+    "language_fix": 0.5972222222222222,
+    "speaker_fix": 0.24305555555555555,
+    "smsr_adapt": 0.5942857142857143
+  }
+}

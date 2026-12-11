@@ -1,0 +1,17 @@
+{
+  "n_test": 752,
+  "n_wer": 752,
+  "note": "WER over all utts with GT (TESS+RAVDESS reconstructed, SAVEE from HF map)",
+  "leace_rank": 6,
+  "wer": {
+    "clean": 0.2509378020290098,
+    "family_c": 0.4379282273837968,
+    "pap": 0.21705690012949083,
+    "sam": 0.24861067436943532
+  },
+  "delta_vs_clean": {
+    "family_c": 0.186990425354787,
+    "pap": -0.03388090189951895,
+    "sam": -0.0023271276595744628
+  }
+}

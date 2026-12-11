@@ -1,0 +1,7 @@
+    clean         linear emotion=0.930  smsr=0.060
+    clean         mlp    emotion=0.951  smsr=0.043
+    family_c_k6   linear emotion=0.153  smsr=0.819
+    family_c_k6   mlp    emotion=0.928  smsr=0.061
+    pap_leace     linear emotion=0.153  smsr=0.819
+    pap_leace     mlp    emotion=0.935  smsr=0.056
+[Done] -> /workspace/ssepanta/SLT 2026/results/seed_spread/mlp_probe_compare_rst_seed42.json

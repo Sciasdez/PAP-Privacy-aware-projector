@@ -1,0 +1,11 @@
+Z_tr (8192, 2048) Z_te (3934, 2048) n_spk=71 chance=0.0141
+LEACE erased rank = 68
+  clean     linear: spk=0.754 gen=0.926 age=0.827 acc=0.882 SMSR=0.148
+  clean     mlp   : spk=0.719 gen=0.937 age=0.840 acc=0.904 SMSR=0.163
+  family_c  linear: spk=0.546 gen=0.826 age=0.673 acc=0.646 SMSR=0.142
+  family_c  mlp   : spk=0.476 gen=0.823 age=0.711 acc=0.696 SMSR=0.187
+  pap       linear: spk=0.056 gen=0.778 age=0.633 acc=0.531 SMSR=0.348
+  pap       mlp   : spk=0.115 gen=0.778 age=0.643 acc=0.586 SMSR=0.278
+
+[Done] -> /workspace/ssepanta/SLT 2026/results/seed_spread/mlp_probe_compare_cv_seed43.json
+KEY: compare pap linear-spk vs pap mlp-spk. If mlp-spk stays low, PAP resists a nonlinear attacker beyond its linear guarantee.

@@ -1,0 +1,40 @@
+{
+  "description": "Adaptive SMSR, RST->RST in-domain emotion target",
+  "setting": "target=emotion; non-targets=[gender, accent, speaker]; probes on defended Z",
+  "n_test": 752,
+  "results": {
+    "clean": {
+      "probe_acc_on_defended_z": {
+        "emotion": 0.9295212765957447,
+        "gender": 0.9986702127659575,
+        "speaker_id": 0.961436170212766
+      }
+    },
+    "family_c_k6": {
+      "probe_acc_on_defended_z": {
+        "emotion": 0.1529255319148936,
+        "gender": 1.0,
+        "speaker_id": 0.9654255319148937
+      },
+      "adaptive_smsr": {
+        "joint": 0.8191489361702128,
+        "target_flip_rate": 0.8470744680851063,
+        "gender_preservation": 1.0,
+        "speaker_id_preservation": 0.9654255319148937
+      }
+    },
+    "pap_leace": {
+      "probe_acc_on_defended_z": {
+        "emotion": 0.1529255319148936,
+        "gender": 0.9986702127659575,
+        "speaker_id": 0.9680851063829787
+      },
+      "adaptive_smsr": {
+        "joint": 0.8191489361702128,
+        "target_flip_rate": 0.8470744680851063,
+        "gender_preservation": 0.9986702127659575,
+        "speaker_id_preservation": 0.9680851063829787
+      }
+    }
+  }
+}

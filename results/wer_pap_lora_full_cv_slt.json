@@ -1,0 +1,28 @@
+{
+  "setting": "PAP full-erasure (r=70) + co-trained LoRA, full CV test",
+  "n_shards": 2,
+  "count": 46421,
+  "clean_wer": 0.07875873266073524,
+  "pap_lora_wer": 0.09251648593206468,
+  "delta_pp": 1.3757753271329443,
+  "shards": [
+    {
+      "file": "wer_pap_lora_full_shard0of2.json",
+      "count": 23211,
+      "wer_xd": 0.09186467976493766,
+      "shard": {
+        "idx": 0,
+        "num": 2
+      }
+    },
+    {
+      "file": "wer_pap_lora_full_shard1of2.json",
+      "count": 23210,
+      "wer_xd": 0.09316832018218037,
+      "shard": {
+        "idx": 1,
+        "num": 2
+      }
+    }
+  ]
+}
